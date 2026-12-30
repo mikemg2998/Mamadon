@@ -1,4 +1,4 @@
-// Cambia VERSION en cada publicación (y en js/plan.js). La caché de datos no existe: los registros viven en localStorage.
+// Cambia VERSION en cada publicación, aquí y en js/plan.js. Esta caché solo guarda archivos de la app; los registros viven en localStorage.
 const VERSION = '1.0.0';
 const PREFIJO = 'mamadon-app-';
 const CACHE = PREFIJO + VERSION;
