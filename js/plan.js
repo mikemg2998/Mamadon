@@ -1,5 +1,5 @@
 // Plan base. Es de solo lectura: los registros personales viven en store.js.
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const SEMANAS = 8;
 
 export const TABLA = [

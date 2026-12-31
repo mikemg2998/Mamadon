@@ -383,7 +383,7 @@ function verAjustes() {
     <details><summary>Pasar los registros a otro dispositivo</summary><div>${pasos(['En este dispositivo, toca «Exportar copia (JSON)» y guarda el archivo.', 'Envíatelo por el medio que prefieras.', 'En el otro dispositivo, abre Mamadon, entra a Ajustes y toca «Restaurar una copia (JSON)».', 'Elige el archivo y confirma. La copia reemplaza lo que haya en ese dispositivo.'])}</div></details>
     <h2>Referencias personales</h2><p class="gris">Opcionales. Se quedan en este dispositivo y no cambian el plan.</p>
     <div class="campo"><label for="r-dom">Dominadas estrictas</label><input id="r-dom" data-ref="dominadas" maxlength="60" autocomplete="off" value="${esc(d.referencias.dominadas)}"></div><div class="campo"><label for="r-curl">Curl por brazo</label><input id="r-curl" data-ref="curl" maxlength="60" autocomplete="off" value="${esc(d.referencias.curl)}"></div><div class="campo"><label for="r-nota">Otras notas</label><textarea id="r-nota" data-ref="nota" maxlength="1500">${esc(d.referencias.nota)}</textarea></div>
-    <p class="gris sube">Versión ${VERSION}</p>`;
+    <p class="gris sube">Versión ${VERSION}<br>Uso sin conexión: ${ui.sw?.active ? '✓ listo' : '○ todavía no. Abre la app con internet y espera unos segundos'}</p>`;
   return { nav: '' };
 }
 
@@ -721,7 +721,9 @@ pintar();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (ui.aplicando) location.reload(); });
   navigator.serviceWorker.register('./sw.js', { scope: './' }).then(r => {
-    ui.sw = r; pintarAvisos();
-    r.addEventListener('updatefound', () => r.installing?.addEventListener('statechange', () => pintarAvisos()));
+    ui.sw = r;
+    const alDia = () => { pintarAvisos(); if (ui.ruta === 'ajustes' && !document.activeElement?.matches('input, textarea, select')) pintar(); };
+    const seguir = w => w?.addEventListener('statechange', alDia);
+    seguir(r.installing); r.addEventListener('updatefound', () => seguir(r.installing)); alDia();
   }).catch(() => {});
 }
